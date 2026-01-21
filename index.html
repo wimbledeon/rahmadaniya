@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bear Only ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:linear-gradient(180deg,#2b0a0a,#7a0c0c,#f2a1a1);
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* LOCK */
+#lock{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:30px;
+}
+input{
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  text-align:center;
+  font-size:16px;
+  margin:15px 0;
+}
+button{
+  padding:14px 22px;
+  border-radius:30px;
+  border:none;
+  background:#c1121f;
+  color:white;
+  font-size:16px;
+}
+
+/* MAIN */
+#main{display:none;}
+.container{max-width:480px;margin:auto;padding:20px;}
+
+/* OPENING */
+#opening{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  font-family:'Playfair Display',serif;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.95);
+  color:#7a0c0c;
+  padding:20px;
+  border-radius:22px;
+  margin:25px 0;
+}
+
+/* TIMELINE */
+.timeline{text-align:left;font-size:14px;}
+.timeline div{margin:10px 0;}
+
+/* GALLERY */
+.gallery{
+  display:flex;
+  overflow-x:auto;
+  gap:12px;
+}
+.gallery img{
+  width:200px;
+  border-radius:15px;
+}
+
+/* FLOAT EFFECT */
+.float{
+  position:fixed;
+  bottom:-40px;
+  animation:floatUp 2.5s ease-out forwards;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-120vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKSOUND -->
+<audio id="bgm" loop preload="auto">
+  <source src="https://drive.google.com/uc?export=download&id=1ny8q7Ys7Jb0_S7DahYsHtgS9vtcReuvO" type="audio/mpeg">
+</audio>
+
+<!-- LOCK SCREEN -->
+<div id="lock">
+  <h1>🧸 Bear Only</h1>
+  <p>Masukkan password cinta ❤️</p>
+  <input type="password" id="pass" placeholder="password">
+  <button onclick="unlock()">Masuk</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div id="opening">
+  <span id="typing"></span>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>💌 Surat Rahasia</h3>
+<button onclick="showMsg()">Buka Surprise</button>
+<p id="msg" style="display:none;margin-top:10px;">
+Bear, kamu adalah hal terbaik yang pernah datang di hidup aku.  
+Terima kasih sudah memilih aku selama 3 tahun ini 🧸❤️
+</p>
+</div>
+
+<div class="card">
+<h3>⏳ Timeline Cinta Kita</h3>
+<div class="timeline">
+<div>📍 28 Jan 2023 – Kita resmi bersama</div>
+<div>💬 Hari-hari sederhana tapi bermakna</div>
+<div>📸 Banyak kenangan kecil yang kita simpan</div>
+<div>❤️ Hari ini – 3 tahun bersama Bear</div>
+</div>
+</div>
+
+<div class="card">
+<h3>📸 Galeri Kenangan</h3>
+<div class="gallery">
+<img src="https://via.placeholder.com/300x400">
+<img src="https://via.placeholder.com/300x400">
+<img src="https://via.placeholder.com/300x400">
+</div>
+</div>
+
+<div class="card">
+<h3>🎬 Surprise Video</h3>
+<button onclick="playVideo()">Putar Video 🎥</button>
+<div id="video" style="display:none;margin-top:10px;">
+<iframe width="100%" height="200"
+src="https://www.youtube.com/embed/VIDEO_ID"
+allowfullscreen></iframe>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const PASSWORD="bearku";
+
+// LOGIN SUCCESS
+function unlock(){
+  if(pass.value===PASSWORD){
+   bgm.volume = 0;
+bgm.play();
+
+let vol = 0;
+const fade = setInterval(()=>{
+  if(vol < 0.35){
+    vol += 0.02;
+    bgm.volume = vol;
+  } else {
+    clearInterval(fade);
+  }
+},200);                 // ▶️ mulai backsound
+    spawnLoginEffect();         // 🧸❤️ efek login
+    setTimeout(()=>{
+      lock.style.display="none";
+      main.style.display="block";
+      typeText();
+    },1200);
+  } else alert("Password salah 🧸");
+}
+
+// TYPING OPENING
+const text="Hai Bear... ❤️\nSelamat 3 Tahun Bersama";
+let i=0;
+function typeText(){
+  if(i<text.length){
+    typing.innerHTML+=text[i]=="\n"?"<br>":text[i];
+    i++; setTimeout(typeText,90);
+  }
+}
+
+// SURPRISE
+function showMsg(){msg.style.display="block";}
+function playVideo(){video.style.display="block";}
+
+// LOGIN EFFECT (LOVE & BEAR FROM BOTTOM)
+function spawnLoginEffect(){
+  for(let i=0;i<25;i++){
+    const f=document.createElement("div");
+    f.className="float";
+    f.innerHTML=Math.random()>0.5?"❤️":"🧸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.fontSize=(18+Math.random()*24)+"px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),2500);
+  }
+}
+</script>
+
+</body>
+</html>
